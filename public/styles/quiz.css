@@ -1,0 +1,321 @@
+/* =============================== 
+   CONTAINER DO QUIZ
+=============================== */
+html, body {
+    height: 100%;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fundo padrão */
+body {
+    background-color: #f8f8ec;
+    color: #02416d;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* =============================== 
+   CONTAINER DO QUIZ
+=============================== */
+.quiz-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f0f8ff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Barra de progresso do quiz */
+#progress-container {
+    background-color: #e0e7ee;
+    border-radius: 12px;
+    height: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #50c8c6, #3aa6a4);
+    border-radius: 12px;
+    transition: width 0.3s ease-in-out;
+}
+
+.quiz-container h1 {
+    text-align: center;
+    color: #02416d;
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===============================
+   AREA DA QUESTÃO
+=============================== */
+#question-area {
+    background-color: #ffffff;
+    border: 1px solid #e0e7ee;
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+#question-counter {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 1rem;
+    text-align: right;
+}
+
+#question-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 0 auto 1.5rem auto;
+    display: block;
+}
+
+#question-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #02416d;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ===============================
+   ALTERNATIVAS
+=============================== */
+.alternatives-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.alternative-item {
+    display: flex;
+    align-items: center;
+    background-color: #f7fafd;
+    border: 2px solid #cce7f0;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+.alternative-item:hover {
+    background-color: #e0f2f7;
+    border-color: #50c8c6;
+}
+
+.alternative-item input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+}
+
+.alternative-item span {
+    font-size: 1.1rem;
+    color: #333;
+    display: block;
+    width: 100%;
+    padding-left: 25px;
+    position: relative;
+}
+
+.alternative-item span::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid #50c8c6;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.alternative-item input[type="radio"]:checked + span::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #50c8c6;
+}
+
+.alternative-item input[type="radio"]:checked + span {
+    color: #066699;
+    font-weight: bold;
+}
+
+/* Feedback */
+.alternative-item.correct-answer {
+    background-color: #e6ffed;
+    border-color: #48bb78;
+}
+.alternative-item.correct-answer span {
+    color: #2f855a;
+    font-weight: bold;
+}
+.alternative-item.wrong-answer {
+    background-color: #fff5f5;
+    border-color: #e53e3e;
+}
+.alternative-item.wrong-answer span {
+    color: #c53030;
+    font-weight: bold;
+}
+
+/* ===============================
+   BOTÕES
+=============================== */
+#submit-button,
+#return-to-modules-button {
+    display: block;
+    margin: 2rem auto 0 auto;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(90deg, #50c8c6, #3aa6a4);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+#submit-button:hover,
+#return-to-modules-button:hover {
+    background: linear-gradient(90deg, #3aa6a4, #2e8b88);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===============================
+   RESULTADOS
+=============================== */
+#results-area {
+    padding: 2.5rem;
+    margin-top: 2rem;
+    border: 1px solid #cce7f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+#final-score {
+    font-size: 2.5rem;
+    color: #02416d;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+/* ===============================
+   MODO NOTURNO GLOBAL
+=============================== */
+body.modo-noturno, html.modo-noturno {
+  background-color: #0b1622 !important;
+  color: #e5e7eb !important;
+}
+
+/*==========================================================================
+aqui eu mudo o fundo se fica transparente ou #111a2b* pra ficar todo preto
+===============================================================================*/
+
+body.modo-noturno *,
+html.modo-noturno * {
+  background-color: transparent !important;
+  color: inherit !important;
+  border-color: #334155 !important;
+}
+
+body.modo-noturno nav,
+body.modo-noturno .menu,
+body.modo-noturno .quiz-container,
+body.modo-noturno #question-area,
+body.modo-noturno #results-area,
+body.modo-noturno .modal-content {
+    background-color: rgba(11, 22, 34, 0.7) !important; /* semi-transparente */
+  background-color: #111a2b !important;
+  color: #e5e7eb !important;
+  backdrop-filter: blur(5px); /* efeito de desfoque atrás */
+}
+
+body.modo-noturno button,
+body.modo-noturno a {
+  background-color: #1d4ed8 !important;
+  color: #fff !important;
+  border: none !important;
+}
+body.modo-noturno button:hover,
+body.modo-noturno a:hover {
+  background-color: #2563eb !important;
+}
+
+/* ===============================
+   ALTO CONTRASTE GLOBAL
+=============================== */
+body.alto-contraste, html.alto-contraste {
+  background-color: #000 !important;
+  color: yellow !important;
+}
+
+body.alto-contraste *,
+html.alto-contraste * {
+  background-color: transparent !important;
+  color: inherit !important;
+  border-color: yellow !important;
+}
+
+body.alto-contraste nav,
+body.alto-contraste .menu,
+body.alto-contraste .quiz-container,
+body.alto-contraste #question-area,
+body.alto-contraste #results-area,
+body.alto-contraste .modal-content {
+  background-color: #000 !important;
+  color: yellow !important;
+  border: 2px solid yellow !important;
+}
+
+body.alto-contraste button,
+body.alto-contraste a {
+  background-color: #00008b !important;
+  color: yellow !important;
+  border: 2px solid yellow !important;
+  font-weight: bold;
+}
+body.alto-contraste button:hover,
+body.alto-contraste a:hover {
+  background-color: yellow !important;
+  color: #000 !important;
+}
+
+
+
+
+
+/* ===============================
+   RESPONSIVIDADE
+=============================== */
+@media (max-width: 767px) {
+    .quiz-container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+    #question-text {
+        font-size: 1.2rem;
+    }
+}

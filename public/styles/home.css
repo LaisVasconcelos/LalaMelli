@@ -1,0 +1,532 @@
+/* styles/home.css */
+
+/* RESET (Mantenha) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #f8f8ec;
+    background-image: url('/img/background2.png'); /* Caminho ajustado */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    z-index: 0;
+    color: #02416d;
+
+/* Inline CSS do home.html */
+    font-size: 16px;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+body.contrast,
+body.contrast * {
+    background-color: black !important;
+    color: yellow !important;
+    border-color: yellow !important;
+}
+
+body.dark,
+body.dark * {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border-color: #e0e0e0 !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/img/background1.png'); /* Caminho ajustado */
+    background-repeat: repeat;
+    background-size: contain;
+    opacity: 0.05;
+    filter: brightness(1.1) blur(1px);
+    z-index: -1;
+}
+
+/* TITULOS E PARAGRAFOS (do home.html inline) */
+h1 { font-size: calc(16px * 2.5); }
+h2 { font-size: calc(16px * 2); }
+h3 { font-size: calc(16px * 1.5); }
+p,a,button,li,label, .unidade-card { font-size: 16px; }
+
+/* NAVBAR PRINCIPAL */
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #066699;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 4px solid #aedd2b;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f8f8ec;
+}
+.menu-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.menu-links button,
+.menu-links a {
+  background: none;
+  border: none;
+  outline: none;        /* Remove a borda branca padrão */
+  box-shadow: none;     /* Garante que não reste sombra */
+  color: white;         /* Mantém o texto branco */
+  font-weight: bold;
+  position: relative;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-links li a::after,
+.menu-links li button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 3px;
+    background-color: #aedd2b;
+}
+
+/* Hover opcional */
+.menu-links li a:hover,
+.menu-links li button:hover {
+    color: #066699;
+}
+
+/* MENU LINKS */
+.menu-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+
+/* Esconde o botão de hambúrguer por padrão em desktop */
+.mobile-toggle-btn {
+    display: none;
+    cursor: pointer;
+}
+
+/* Estilo do menu mobile (escondido por padrão) */
+.mobile-menu-items {
+    display: none; 
+    list-style: none;
+    position: fixed;
+    top: 64px; 
+    left: 0;
+    width: 100%;
+    background-color: #066699;
+    z-index: 998;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 10px 20px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* mobile-menu-items.visivel é o que o JS vai alternar para mostrar */
+.mobile-menu-items.visivel {
+    display: flex; 
+}
+
+.mobile-menu-items li {
+    text-align: left;
+}
+
+.mobile-menu-items a, .mobile-menu-items button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 0;
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.mobile-menu-items a:hover, .mobile-menu-items button:hover {
+    color: #aedd2b;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.conteudo {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    margin-top: 64px; 
+    position: relative;
+    z-index: 10;
+}
+
+/* COLUNA ESQUERDA (perfil) */
+.coluna-esquerda {
+    width: 25%;
+    max-width: 280px;
+    background-color: #ffffff;
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    position: fixed;
+    height: calc(100vh - 64px);
+    top: 64px;
+    left: 0;
+    z-index: 50;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+.coluna-esquerda.visivel {
+    display: flex;
+    transform: translateX(0);
+}
+
+.avatar img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid #50c8c6;
+    object-fit: cover;
+}
+
+.info {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-size: 1rem;
+    color: #02416d;
+}
+
+/* COLUNA CENTRAL */
+.coluna-centro {
+    flex: 1;
+    padding: 50px;
+    background-color: transparent;
+    background-position: bottom right;
+    background-repeat: no-repeat;
+    background-size: 180px;
+    position: relative;
+    margin-left: 0;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* Empurra a coluna central quando a coluna esquerda está visível */
+.coluna-esquerda.visivel ~ .coluna-centro {
+    margin-left: 280px;
+}
+
+.coluna-centro h1,
+.coluna-centro p,
+.coluna-centro .modulos {
+    position: relative;
+    z-index: 1;
+}
+
+.coluna-centro h1 {
+    font-size: 1.8rem;
+    color: #02416d;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.coluna-centro p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* MÓDULOS - APLICANDO ESTILOS NA CLASSE 'modules-container' e 'module-custom-style' */
+.modulos { /* Este é o contêiner dos cards */
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+/* Estilos adicionais para o card em si (module-custom-style) */
+.module-custom-style { /* A classe customizada adicionada no JS */
+    padding: 16px 14px; /* Tailwind já tem p-4, mas este aqui pode sobrepor/complementar */
+    border-radius: 14px; /* Tailwind tem rounded-lg, este pode ser mais específico */
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* Tailwind tem shadow-md, este é um fallback/complemento */
+    transition: all 0.3s;
+    text-align: center;
+    display: flex; /* Já tem flex no Tailwind, mas reforça */
+    justify-content: center;
+    align-items: center;
+    max-width: 280px;
+    width: 100%;
+    backdrop-filter: blur(4px);
+    opacity: 0.85;
+}
+
+.module-custom-style:hover {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Estilos para estados desbloqueado/bloqueado */
+.module-custom-style.desbloqueado {
+    background-color: #aedd2b;
+    color: #02416d;
+    cursor: pointer;
+}
+
+.module-custom-style.completed { /* Se o módulo estiver completo, você pode dar um estilo diferente */
+    background-color: #50c8c6; /* Um verde/azul mais forte para completo */
+    color: #f8f8ec;
+    cursor: pointer;
+}
+
+/* O '.bloqueado' no seu JS não é adicionado, mas se for, seria assim */
+.module-custom-style.bloqueado { 
+    background-color: #cee891;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Overlay para modo noturno */
+#night-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5); /* ajuste para escurecer mais ou menos */
+    pointer-events: none; /* permite clicar nos elementos */
+    z-index: 1;
+}
+
+/* Conteúdo sempre acima do overlay */
+.conteudo, nav, .modal-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Modo contraste */
+body.contrast {
+    background-color: black !important;
+    color: yellow !important;
+}
+body.contrast a,
+body.contrast button {
+    color: yellow !important;
+}
+
+/* Modo noturno (dark) */
+body.dark {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+}
+body.dark a,
+body.dark button {
+    color: #e0e0e0 !important;
+
+}
+
+/* Modal Configurações */
+#modal-configuracoes {
+    display:none;
+    position:fixed; inset:0;
+    background-color: rgba(0,0,0,0.6);
+    z-index:50; justify-content:center; align-items:center;
+}
+#modal-configuracoes .modal-content {
+    background-color:white;
+    padding:1.5rem; border-radius:1rem;
+    max-width:400px; width:90%; color:black;
+}
+
+/* Modo noturno */
+body.dark-mode { color:#e0e0e0; }
+body.dark-mode .bg-image { filter:brightness(0.6); }
+body.contrast, body.contrast * { background-color:black !important; color:yellow !important; border-color:yellow !important; }
+
+/* Ajuste opacidade */
+body { opacity:1; transition: opacity 0.3s ease; }
+
+
+/* RESPONSIVIDADE */
+@media (min-width: 768px) {
+    /* Mostra o menu desktop e esconde o toggle em telas maiores */
+    .menu-desktop {
+        display: flex;
+    }
+    .mobile-toggle-btn {
+        display: none;
+    }
+    /* O menu mobile deve estar escondido sempre em desktop */
+    .mobile-menu-items,
+    .mobile-menu-items.visivel {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Estilos para telas menores que 768px (mobile) */
+    .menu-desktop {
+        display: none; 
+    }
+    .mobile-toggle-btn {
+        display: block; 
+    }
+    
+    .mobile-menu-items {
+        display: none;
+        list-style: none;
+        position: fixed;
+        top: 64px; 
+        left: 0;
+        width: 100%;
+        background-color: #066699;
+        z-index: 998;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .mobile-menu-items.visivel {
+        display: flex;
+    }
+
+    .conteudo {
+        flex-direction: column; 
+        margin-top: 0; 
+        min-height: auto;
+    }
+
+    .coluna-esquerda {
+        width: 100%;
+        max-width: none;
+        position: static; 
+        height: auto;
+        transform: translateX(0); 
+        box-shadow: none;
+        border-bottom: 1px solid #cce7f0;
+        margin-bottom: 20px;
+        display: none; 
+    }
+
+    .coluna-esquerda.visivel {
+        display: flex;
+    }
+
+    .coluna-esquerda.visivel ~ .coluna-centro {
+        margin-left: 0; 
+    }
+
+    .coluna-centro {
+        padding: 30px 20px;
+        margin-left: 0;
+    }
+
+    /* Ajuste para os cards em telas menores, se necessário */
+    .module-custom-style {
+        max-width: 100%; /* Permite que os cards ocupem toda a largura disponível */
+    }
+}
+/* ================================
+   CORREÇÃO DE VISUAL PARA MODO NOTURNO E CONTRASTE
+================================ */
+
+/* Modo Noturno (Dark Mode) */
+body.dark {
+    background-color: #0d1117 !important;
+    color: #e6edf3 !important;
+}
+
+/* Corrige textos da coluna central */
+body.dark .coluna-centro h1,
+body.dark .coluna-centro p {
+    color: #e6edf3 !important;
+}
+
+/* Ajusta os cards dos módulos */
+body.dark .module-custom-style {
+    background-color: #1b222b !important;
+    color: #e6edf3 !important;
+    border: 1px solid #30363d !important;
+}
+
+/* Cards desbloqueados e completos no modo noturno */
+body.dark .module-custom-style.desbloqueado {
+    background-color: #2b4a2b !important; /* tom verde escuro */
+    color: #e6edf3 !important;
+}
+body.dark .module-custom-style.completed {
+    background-color: #276b70 !important; /* azul petróleo */
+    color: #e6edf3 !important;
+}
+
+/* Corrige os botões e links */
+body.dark a,
+body.dark button {
+    color: #e6edf3 !important;
+}
+
+/* Navbar no modo noturno */
+body.dark .menu {
+    background-color: #16202b !important;
+    border-bottom: 4px solid #aedd2b;
+    color: #e6edf3 !important;
+}
+
+/* Corrige modal de configurações no modo noturno */
+body.dark #modal-configuracoes .modal-content {
+    background-color: #1b222b !important;
+    color: #e6edf3 !important;
+}
+
+/* Overlay escuro ajustável */
+#night-overlay {
+    background-color: rgba(0,0,0,0.5);
+    transition: background-color 0.3s ease;
+}
+
+/* ================================
+   MODO ALTO CONTRASTE
+================================ */
+body.contrast {
+    background-color: black !important;
+    color: yellow !important;
+}
+body.contrast .module-custom-style {
+    background-color: black !important;
+    color: yellow !important;
+    border: 1px solid yellow !important;
+}
+body.contrast .menu {
+    background-color: black !important;
+    border-bottom: 4px solid yellow !important;
+    color: yellow !important;
+}
+body.contrast a,
+body.contrast button {
+    color: yellow !important;
+}

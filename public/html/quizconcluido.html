@@ -1,0 +1,37 @@
+<!DOCTYPE html> 
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Concluído - Melli Hero</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/quizconcluido.css">
+</head>
+<body class="bg-[#f8f8ec] text-[#02416d] flex flex-col items-center justify-center min-h-screen text-center">
+
+    <div class="quizconcluido-container">
+        <div class="celebration">🎉</div>
+        <h1>Parabéns, você concluiu o quiz!</h1>
+
+        <div class="final-score-box">
+            <p>Você acertou <span id="pontuacao"></span> de <span id="total"></span> questões.</p>
+        </div>
+
+        <p>Aproveite para continuar aprendendo e desbloqueando novas conquistas!</p>
+
+        <a href="/html/home.html" class="return-button">Voltar para o início</a>
+    </div>
+
+    <script>
+        // Recupera os dados salvos no localStorage
+        const pontuacao = localStorage.getItem('quizPontuacao');
+        const total = localStorage.getItem('quizTotal');
+        const percentual = localStorage.getItem('quizPercentual');
+
+        if (pontuacao && total) {
+            document.getElementById('pontuacao').textContent = pontuacao;
+            document.getElementById('total').textContent = total;
+        }
+    </script>
+</body>
+</html>

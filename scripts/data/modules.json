@@ -1,0 +1,14 @@
+[
+  {
+    "id_modulo": 1,
+    "nome_modulo": "Introdução à Plataforma",
+    "descricao": "Uma jornada inicial para o Melli Hero.",
+    "ordem": 1
+  },
+  {
+    "id_modulo": 2,
+    "nome_modulo": "Habilidades Essenciais do Diabetes",
+    "descricao": "Desenvolva competências valiosas sobre o Diabetes.",
+    "ordem": 2
+  }
+]

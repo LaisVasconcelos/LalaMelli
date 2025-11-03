@@ -1,0 +1,113 @@
+/* styles/quizconcluido.css */
+
+/* ===============================
+   CONTAINER PRINCIPAL
+=============================== */
+.quizconcluido-container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 3rem;
+    background-color: #f0f8ff; /* Mesmo fundo do quiz */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* ===============================
+   TÍTULO E TEXTO
+=============================== */
+.quizconcluido-container h1 {
+    color: #02416d;
+    font-size: 2.4rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.quizconcluido-container p {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* ===============================
+   PONTUAÇÃO FINAL
+=============================== */
+.final-score-box {
+    background-color: #ffffff;
+    border: 1px solid #cce7f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem auto;
+    display: inline-block;
+    min-width: 250px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.final-score-box span {
+    display: block;
+    font-size: 2.5rem;
+    color: #02416d;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+/* ===============================
+   BOTÃO DE RETORNO
+=============================== */
+.return-button {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(90deg, #50c8c6, #3aa6a4);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+.return-button:hover {
+    background: linear-gradient(90deg, #3aa6a4, #2e8b88);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===============================
+   ANIMAÇÃO / ILUSTRAÇÃO FINAL
+=============================== */
+.celebration {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ===============================
+   RESPONSIVIDADE
+=============================== */
+@media (max-width: 767px) {
+    .quizconcluido-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .quizconcluido-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .final-score-box span {
+        font-size: 2rem;
+    }
+
+    .return-button {
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+    }
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro - MelliHero</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/home.css" /> 
+    <link rel="stylesheet" href="/styles/cadastro.css" />
+    <style>
+        /* Estilos adicionais para a seleção de avatar */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #403c84;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .cadastro-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h1 {
+            color: #4CAF50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .avatar-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .avatar.selecionado {
+            border-color: #4CAF50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            background-color: #e8f5e9;
+        }
+
+        .error-message {
+            color: #f44336;
+            background-color: #ffebee;
+        }
+    </style>
+</head>
+<body>
+    <div class="cadastro-container">
+        <h1>Crie sua Conta MelliHero</h1>
+        <form id="cadastroForm">
+            <p>Escolha um avatar para o seu herói:</p>
+            <div class="avatar-list" id="avatar-list">
+                </div>
+
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" required autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" required autocomplete="new-password">
+            </div>
+            <button type="submit">Cadastrar</button>
+            <p id="feedbackMessage" class="message"></p>
+        </form>
+        <p class="link-login">Já tem uma conta? <a href="/html/login.html">Faça login aqui</a></p>
+    </div>
+
+    <script>
+        const avatares = [
+            '../img/avatar-default.png',
+            '../img/avatar-default.png',
+            '../img/avatar-default.png',
+            '../img/avatar-default.png',
+            '../img/avatar-default.png'
+        ];
+
+        const avatarList = document.getElementById('avatar-list');
+        const cadastroForm = document.getElementById('cadastroForm');
+        let avatarSelecionado = null;
+
+        // Função para renderizar os avatares na tela
+        function renderizarAvatares() {
+            avatares.forEach(url => {
+                const img = document.createElement('img');
+                img.src = url;
+                img.className = 'avatar';
+                img.setAttribute('data-url', url); 
+                avatarList.appendChild(img);
+            });
+        }
+        
+        // Lógica para selecionar um avatar
+        avatarList.addEventListener('click', (evento) => {
+            const avatarClicado = evento.target.closest('.avatar');
+            if (!avatarClicado) return;
+
+            document.querySelectorAll('.avatar').forEach(avatar => {
+                avatar.classList.remove('selecionado');
+            });
+
+            avatarClicado.classList.add('selecionado');
+            avatarSelecionado = avatarClicado.getAttribute('data-url');
+        });
+
+        // Lógica para envio do formulário ao backend
+        cadastroForm.addEventListener('submit', async function (evento) {
+            evento.preventDefault(); 
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            
+            // Validações
+            if (!avatarSelecionado) {
+                feedbackMessage.textContent = 'Por favor, selecione um avatar!';
+                feedbackMessage.className = 'message error-message';
+                return;
+            }
+
+            feedbackMessage.textContent = ''; 
+            feedbackMessage.className = 'message'; 
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        nome, 
+                        email, 
+                        senha, 
+                        avatar: avatarSelecionado // Adiciona o avatar selecionado aos dados
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    feedbackMessage.textContent = data.message || 'Cadastro realizado com sucesso!';
+                    feedbackMessage.classList.add('success-message');
+                    localStorage.setItem('dadosJogador', JSON.stringify({ nome, avatar: avatarSelecionado }));
+                    setTimeout(() => {
+                        window.location.href = '/html/login.html';
+                    }, 2000); 
+                } else {
+                    feedbackMessage.textContent = data.message || 'Erro ao cadastrar. Tente novamente.';
+                    feedbackMessage.classList.add('error-message');
+                }
+            } catch (error) {
+                console.error('Erro na requisição de cadastro:', error);
+                feedbackMessage.textContent = 'Erro de conexão. Tente novamente mais tarde.';
+                feedbackMessage.classList.add('error-message');
+            }
+        });
+
+        // Renderiza os avatares ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarAvatares();
+        });
+    </script>
+</body>
+</html>

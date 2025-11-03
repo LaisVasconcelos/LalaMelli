@@ -1,0 +1,62 @@
+[
+  {
+    "id_questao": 1,
+    "id_unidade": 101,
+    "enunciado_pergunta": "O que é diabetes tipo 1?",
+    "img_url_pergunta": "/img/explicacao1.png", 
+    "explicacao_pergunta": "A diabetes tipo 1 é uma doença autoimune em que o pâncreas deixa de produzir insulina.",
+    "respostas": [
+      { "id_resposta": 1, "texto_resposta": "Doença causada pelo excesso de açúcar na dieta", "eh_correto": false },
+      { "id_resposta": 2, "texto_resposta": "Doença autoimune em que o corpo não produz insulina", "eh_correto": true },
+      { "id_resposta": 3, "texto_resposta": "Forma de diabetes que surge apenas em adultos", "eh_correto": false }
+    ]
+  },
+  {
+    "id_questao": 2,
+    "id_unidade": 101,
+    "enunciado_pergunta": "Qual é o principal tratamento para diabetes tipo 1?",
+    "img_url_pergunta": "/img/explicacao2.png",
+    "explicacao_pergunta": "O tratamento principal da diabetes tipo 1 envolve o uso diário de insulina para controlar a glicemia.",
+    "respostas": [
+      { "id_resposta": 4, "texto_resposta": "Uso diário de insulina", "eh_correto": true },
+      { "id_resposta": 5, "texto_resposta": "Somente dieta saudável", "eh_correto": false },
+      { "id_resposta": 6, "texto_resposta": "Exercícios físicos sem insulina", "eh_correto": false }
+    ]
+  },
+  {
+    "id_questao": 3,
+    "id_unidade": 101,
+    "enunciado_pergunta": "Quais sintomas podem indicar diabetes tipo 1?",
+    "img_url_pergunta": "/img/explicacao3.png",
+    "explicacao_pergunta": "Os sintomas comuns incluem sede excessiva, aumento da frequência urinária e perda de peso inexplicável.",
+    "respostas": [
+      { "id_resposta": 7, "texto_resposta": "Sede excessiva, urinar muito, perda de peso", "eh_correto": true },
+      { "id_resposta": 8, "texto_resposta": "Tosse e dor de garganta", "eh_correto": false },
+      { "id_resposta": 9, "texto_resposta": "Dores musculares apenas", "eh_correto": false }
+    ]
+  },
+  {
+    "id_questao": 4,
+    "id_unidade": 101,
+    "enunciado_pergunta": "Quem pode desenvolver diabetes tipo 1?",
+    "img_url_pergunta": "/img/explicacao4.png",
+    "explicacao_pergunta": "A diabetes tipo 1 pode afetar qualquer pessoa, mas geralmente é diagnosticada em crianças e jovens.",
+    "respostas": [
+      { "id_resposta": 10, "texto_resposta": "Apenas crianças", "eh_correto": false },
+      { "id_resposta": 11, "texto_resposta": "Qualquer pessoa, geralmente jovens", "eh_correto": true },
+      { "id_resposta": 12, "texto_resposta": "Apenas adultos acima de 40 anos", "eh_correto": false }
+    ]
+  },
+  {
+    "id_questao": 5,
+    "id_unidade": 101,
+    "enunciado_pergunta": "O que é importante monitorar diariamente em pessoas com diabetes tipo 1?",
+    "img_url_pergunta": "/img/explicacao5.png",
+    "explicacao_pergunta": "É essencial monitorar diariamente os níveis de glicose no sangue para ajustar doses de insulina e prevenir complicações.",
+    "respostas": [
+      { "id_resposta": 13, "texto_resposta": "A pressão arterial", "eh_correto": false },
+      { "id_resposta": 14, "texto_resposta": "Os níveis de glicose no sangue", "eh_correto": true },
+      { "id_resposta": 15, "texto_resposta": "A frequência respiratória", "eh_correto": false }
+    ]
+  }
+]

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Área do Herói - Melli Hero</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/styles/home.css" />
+
+<style>
+:root { --fonte-base: 16px; }
+body {
+  font-size: var(--fonte-base);
+  transition: all 0.3s ease;
+  background-color: var(--bg-color, #f8f8ec);
+  color: var(--text-color, #02416d);
+}
+h1 { font-size: calc(var(--fonte-base) * 2.5); }
+h2 { font-size: calc(var(--fonte-base) * 2); }
+h3 { font-size: calc(var(--fonte-base) * 1.5); }
+p,a,button,li,label { font-size: var(--fonte-base); }
+
+/* 🌙 MODO NOTURNO */
+.dark {
+  --bg-color: #0d1117;
+  --text-color: #e6edf3;
+  --card-bg: #1b222b;
+  --nav-bg: rgba(31, 41, 55, 0.9);
+  --border-color: #30363d;
+  --link-color: #93c5fd;
+  --hover-color: #60a5fa;
+}
+
+/* ⚡ ALTO CONTRASTE */
+.contrast {
+  --bg-color: #000;
+  --text-color: #ffff00;
+  --card-bg: #000;
+  --nav-bg: #000;
+  --border-color: #ffff00;
+  --link-color: #ffff00;
+  --hover-color: #ffff00;
+}
+
+/* Navbar */
+nav.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #066699;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 4px solid #aedd2b;
+}
+nav .logo { font-weight: bold; font-size: 1.125rem; }
+ul.menu-desktop { display: flex; align-items: center; gap: 1rem; }
+ul.menu-desktop li a,
+ul.menu-desktop li button {
+  text-decoration: none;
+  color: #fff;
+  transition: color 0.2s;
+}
+ul.menu-desktop li a.ativo,
+ul.menu-desktop li a:hover,
+ul.menu-desktop li button:hover { color: #aedd2b; }
+.mobile-toggle-btn { display: none; background: none; border: none; cursor: pointer; color: #fff; }
+ul.mobile-menu-items {
+  display: none;
+  position: absolute;
+  top: 4rem;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  width: 12rem;
+  padding: 0.5rem 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 40;
+}
+ul.mobile-menu-items li a,
+ul.mobile-menu-items li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  color: #02416d;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+ul.mobile-menu-items li a:hover,
+ul.mobile-menu-items li button:hover { color: #aedd2b; }
+ul.mobile-menu-items.visivel { display: block; }
+@media (max-width: 768px) {
+  ul.menu-desktop { display: none; }
+  .mobile-toggle-btn { display: block; }
+}
+
+/* Coluna esquerda do perfil */
+.coluna-esquerda {
+    width: 250px;
+    transition: transform 0.3s ease;
+}
+.coluna-esquerda.hidden { transform: translateX(-100%); }
+.coluna-esquerda.visivel { transform: translateX(0); }
+</style>
+</head>
+
+
+
+<!-- Overlay modo noturno -->
+<div id="night-overlay"></div>
+
+<!-- Navbar -->
+<nav class="menu">
+  <div class="logo">🍬 Melli Hero</div>
+  <ul class="menu-desktop menu-links">
+    <li><button id="btn-perfil" class="menu-btn">👤 Perfil</button></li>
+    <li><a href="/html/home.html" class="menu-btn ativo">🎓 Aprender</a></li>
+    <li><a href="#" class="menu-btn">⚡ Prática</a></li>
+    <li><a href="#" class="menu-btn">🏆 Conquistas</a></li>
+    <li><button id="btn-config" class="menu-btn">⚙️ Configurações</button></li>
+    <li><button id="btn-logout" class="menu-btn sair">🚪 Sair</button></li>
+  </ul>
+  <button id="menu-toggle" class="mobile-toggle-btn">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+         viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<ul id="mobile-menu" class="mobile-menu-items">
+    <li><button id="btn-perfil-mobile" class="block w-full text-left hover:text-[#aedd2b]">👤 Perfil</button></li>
+    <li><a href="/html/home.html" class="block hover:text-[#aedd2b]">🎓 Aprender</a></li>
+    <li><a href="#" class="block hover:text-[#aedd2b]">⚡ Prática</a></li>
+    <li><a href="#" class="block hover:text-[#aedd2b]">🏆 Conquistas</a></li>
+    <li><button id="btn-config-mobile" class="block hover:text-[#aedd2b]">⚙️ Configurações</button></li>
+    <li><button id="btn-logout-mobile" class="mt-2 block w-full text-left px-3 py-1 bg-red-500 rounded hover:bg-red-600">Sair</button></li>
+</ul>
+
+<!-- Conteúdo -->
+<div class="conteudo flex">
+    <aside class="coluna-esquerda hidden flex-col items-center p-4 bg-white shadow-md" id="coluna-esquerda">
+        <div class="avatar mb-4">
+            <img src="/img/avatar-default.png" alt="Avatar do usuário" class="w-24 h-24 rounded-full" id="user-avatar"/>
+        </div>
+        <div class="info text-center">
+            <p>Nome: <strong id="user-name">Carregando...</strong></p>
+            <p>🔥 Sequência: <strong id="user-assiduidade">0 dias</strong></p>
+            <p>⭐ XP: <strong id="user-pontos">0</strong></p>
+        </div>
+    </aside>
+
+    <main class="coluna-centro flex-1 p-6">
+        <h1>Bem-vindo, <span id="welcome-name">herói do açúcar</span>! 🍭</h1>
+        <p>Escolha um módulo para continuar sua jornada.</p>
+        <div class="modulos" id="modules-container">
+            <p class="text-gray-700">Carregando módulos...</p>
+        </div>
+    </main>
+</div>
+
+<!-- Modal Configurações -->
+<div id="modal-configuracoes">
+    <div class="modal-content">
+        <h2 class="text-xl font-bold mb-4">⚙️ Configurações</h2>
+        <div class="mb-4">
+            <label class="flex items-center"><input type="checkbox" id="toggle-som" class="mr-2"> Som Ativado</label>
+        </div>
+        <div class="mb-4">
+            <label class="flex items-center"><input type="checkbox" id="toggle-contraste" class="mr-2"> Alto Contraste</label>
+        </div>
+        <div class="mb-4">
+            <label for="seletor-fonte">Tamanho da Fonte:</label>
+            <select id="seletor-fonte" class="ml-2 p-1 border rounded">
+                <option value="16">Padrão</option>
+                <option value="18">Médio</option>
+                <option value="20">Grande</option>
+                <option value="22">Extra Grande</option>
+            </select>
+        </div>
+        <div class="mb-4">
+            <label class="flex items-center"><input type="checkbox" id="toggle-noturno" class="mr-2"> Modo Noturno</label>
+        </div>
+        <div class="mb-4">
+            <label for="slider-opacidade">Opacidade da Tela:</label>
+            <input type="range" id="slider-opacidade" min="50" max="100" value="100" class="ml-2 w-40">
+            <span id="valor-opacidade">100%</span>
+        </div>
+        <div class="text-right">
+            <button class="close-btn bg-red-500 text-white px-4 py-2 rounded">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const body = document.getElementById("app-body");
+    const colunaEsquerda = document.getElementById("coluna-esquerda");
+    const nightOverlay = document.getElementById("night-overlay");
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    const btnPerfil = document.getElementById("btn-perfil");
+    const btnPerfilMobile = document.getElementById("btn-perfil-mobile");
+    const btnLogout = document.getElementById("btn-logout");
+    const btnLogoutMobile = document.getElementById("btn-logout-mobile");
+
+    const btnConfig = document.getElementById("btn-config");
+    const btnConfigMobile = document.getElementById("btn-config-mobile");
+    const modalConfig = document.getElementById("modal-configuracoes");
+    const closeBtn = modalConfig.querySelector(".close-btn");
+
+    const chkSom = document.getElementById("toggle-som");
+    const chkContraste = document.getElementById("toggle-contraste");
+    const seletorFonte = document.getElementById("seletor-fonte");
+    const chkNoturno = document.getElementById("toggle-noturno");
+    const sliderOpacidade = document.getElementById("slider-opacidade");
+    const valorOpacidade = document.getElementById("valor-opacidade");
+
+    // -------- Funções de configuração --------
+  function aplicarConfiguracoes(config) {
+    const body = document.body;
+    const nightOverlay = document.getElementById("night-overlay");
+
+    // Remove classes anteriores
+    body.classList.remove("dark", "contrast");
+
+    // Prioridade: alto contraste > modo noturno
+    if (config.contraste) {
+        body.classList.add("contrast");
+    } else if (config.noturno) {
+        body.classList.add("dark");
+    }
+
+    // Controla o overlay apenas se o modo noturno estiver ativo
+    nightOverlay.style.display = (config.noturno || config.contraste) ? "block" : "none";
+
+
+    // Fonte e opacidade geral
+    document.documentElement.style.setProperty("--fonte-base", config.fonte + "px");
+    nightOverlay.style.backgroundColor = `rgba(0,0,0,${(100 - config.opacidade) / 200})`;
+
+}
+
+    function salvarConfig(){
+        const config = { 
+            som: chkSom.checked, 
+            contraste: chkContraste.checked, 
+            fonte: seletorFonte.value, 
+            noturno: chkNoturno.checked,
+            opacidade: sliderOpacidade.value
+        };
+        localStorage.setItem('melliHeroConfig', JSON.stringify(config));
+        aplicarConfiguracoes(config);
+    }
+
+    // Carregar configs salvas
+    const savedConfig = JSON.parse(localStorage.getItem("melliHeroConfig"));
+    if(savedConfig){
+        chkContraste.checked = savedConfig.contraste;
+        chkNoturno.checked = savedConfig.noturno;
+        seletorFonte.value = savedConfig.fonte;
+        sliderOpacidade.value = savedConfig.opacidade;
+        aplicarConfiguracoes(savedConfig);
+    }
+
+    chkContraste.addEventListener("change", salvarConfig);
+    chkNoturno.addEventListener("change", salvarConfig);
+    seletorFonte.addEventListener("change", salvarConfig);
+    sliderOpacidade.addEventListener("input", salvarConfig);
+
+    // -------- Modal --------
+    function toggleModal(){ modalConfig.style.display = 'flex'; }
+    btnConfig.addEventListener("click", toggleModal);
+    if(btnConfigMobile) btnConfigMobile.addEventListener("click", toggleModal);
+    closeBtn.addEventListener("click", () => modalConfig.style.display='none');
+    modalConfig.addEventListener("click", e => { if(e.target===modalConfig) modalConfig.style.display='none'; });
+
+    // -------- Menu Mobile --------
+    menuToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("visivel");
+        colunaEsquerda.classList.add("hidden");
+    });
+
+    // -------- Perfil --------
+    async function loadUserProfile() {
+        const userNameSpan = document.getElementById("user-name");
+        const userAssiduidadeSpan = document.getElementById("user-assiduidade");
+        const userPontosSpan = document.getElementById("user-pontos");
+        const welcomeName = document.getElementById("welcome-name");
+        const avatar = document.getElementById("user-avatar");
+
+        try {
+            const token = localStorage.getItem('melliHeroToken');
+            if(!token){ window.location.href='/html/login.html'; return; }
+
+            const response = await fetch('/api/users/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+            if(!response.ok){ localStorage.clear(); window.location.href='/html/login.html'; return; }
+
+            const user = await response.json();
+            userNameSpan.textContent = user.nome;
+            welcomeName.textContent = user.nome;
+            userAssiduidadeSpan.textContent = `${user.assiduidade_dias} dias`;
+            userPontosSpan.textContent = user.pontos;
+            avatar.src = user.avatar || '/img/avatar-default.png';
+            localStorage.setItem('melliHeroUser', JSON.stringify(user));
+        } catch(e){ console.error(e); }
+    }
+    loadUserProfile();
+
+    btnPerfil.addEventListener('click', () => colunaEsquerda.classList.toggle('visivel'));
+    if(btnPerfilMobile) btnPerfilMobile.addEventListener('click', () => { 
+        colunaEsquerda.classList.toggle('visivel'); 
+        mobileMenu.classList.remove('visivel'); 
+    });
+
+    btnLogout.addEventListener("click", () => { localStorage.clear(); window.location.href='/html/login.html'; });
+    if(btnLogoutMobile) btnLogoutMobile.addEventListener("click", () => { localStorage.clear(); window.location.href='/html/login.html'; });
+
+    // -------- Carregar módulos --------
+    const modulesContainer = document.getElementById("modules-container");
+    async function loadModules() {
+        try {
+            const token = localStorage.getItem('melliHeroToken');
+            if(!token){ window.location.href='/html/login.html'; return; }
+            const response = await fetch('/api/content/modulos', { headers: { 'Authorization': `Bearer ${token}` } });
+            if(!response.ok){ modulesContainer.innerHTML = '<p>Erro ao carregar módulos.</p>'; return; }
+            const modules = await response.json();
+            modulesContainer.innerHTML = '';
+            if(modules.length > 0){
+                modules.forEach(m=>{
+                    const moduleCard = document.createElement('a');
+                    moduleCard.href = `/html/modulo.html?id=${m.id_modulo}`;
+                    moduleCard.className = 'module-card flex items-center p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow module-custom-style';
+                    if(m.completo) moduleCard.classList.add('completed');
+                    moduleCard.innerHTML = `
+                        <div>
+                            <h3 class="text-xl font-semibold text-[#02416d]">${m.nome_modulo}</h3>
+                            <p class="text-gray-600">${m.descricao}</p>
+                        </div>`;
+                    modulesContainer.appendChild(moduleCard);
+                });
+            } else {
+                modulesContainer.innerHTML = '<p>Nenhum módulo encontrado.</p>';
+            }
+        } catch(e){ console.error(e); modulesContainer.innerHTML='<p>Erro ao carregar módulos.</p>'; }
+    }
+    loadModules();
+    
+});
+</script>
+</body>
+</html>

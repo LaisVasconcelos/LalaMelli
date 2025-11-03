@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quiz - Melli Hero</title>
+
+    <!-- Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet"/>
+
+    <!-- Seus estilos globais -->
+    <link rel="stylesheet" href="/styles/home.css"/>
+    <link rel="stylesheet" href="/styles/quiz.css"/>
+
+    <style>
+        /* ========= Escala de fonte global (afeta rem do Tailwind) ========= */
+        html.font-scale-110 { font-size: 110%; }
+        html.font-scale-130 { font-size: 130%; }
+
+        /* ========= Base ========= */
+        body { transition: background-color .25s ease, color .25s ease; }
+
+        /* ========= Modo Noturno (aplica no site inteiro) ========= */
+        body.modo-noturno { background-color: #0f172a; color: #e5e7eb; }
+        body.modo-noturno .menu { background-color: #0f172a !important; color: #e5e7eb !important; }
+        body.modo-noturno .menu a,
+        body.modo-noturno .menu .menu-btn { color: #e5e7eb !important; }
+        body.modo-noturno .mobile-menu-items { background-color: #0f172a !important; color: #e5e7eb !important; }
+
+       /* ========= Modo Noturno ========= */
+
+/* Containers e cartões claros → escuros */
+body.modo-noturno .bg-white,
+body.modo-noturno .bg-claro,
+body.modo-noturno #question-area,
+body.modo-noturno #results-area,
+body.modo-noturno .modal-content {
+    background-color: #0f172a !important;
+    color: #e5e7eb !important;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.15) inset,
+                0 8px 24px rgba(2, 6, 23, 0.8) !important;
+}
+
+/* Textos */
+body.modo-noturno .texto-azul,
+body.modo-noturno .text-gray-700,
+body.modo-noturno .text-gray-500 {
+    color: #e5e7eb !important;
+}
+
+/* Botões */
+body.modo-noturno #submit-button,
+body.modo-noturno #return-to-modules-button,
+body.modo-noturno #save-settings-button {
+    background-color: #1d4ed8 !important; /* azul escuro */
+    color: #e5e7eb !important;
+}
+
+body.modo-noturno .voltar-btn {
+    background-color: #1f2937 !important;
+    color: #e5e7eb !important;
+}
+
+/* Inputs / selects */
+body.modo-noturno input[type="text"],
+body.modo-noturno select {
+    background-color: #0b1220 !important;
+    color: #e5e7eb !important;
+    border-color: #334155 !important;
+}
+
+/* Barra de progresso */
+body.modo-noturno #progress-container {
+    background-color: #1f2937 !important;
+}
+
+body.modo-noturno #progress-bar {
+    background-image: linear-gradient(to right, #93c5fd, #60a5fa) !important;
+}
+
+/* Overlay noturno */
+#night-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 500;
+    background-color: transparent;
+    transition: background-color 0.25s ease;
+}
+
+body.modo-noturno #night-overlay {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+body.high-contrast #night-overlay {
+    background-color: transparentbla;
+}
+
+/* ========= Alto Contraste ========= */
+.high-contrast {
+    background-color: #000 !important;
+    color: yellow !important;
+}
+
+.high-contrast .text-gray-700,
+.high-contrast .text-gray-500,
+.high-contrast .texto-azul,
+.high-contrast .texto-azul-escuro,
+.high-contrast .bg-claro {
+    color: yellow !important;
+    background-color: #000 !important;
+}
+
+.high-contrast .modal-content,
+.high-contrast .bg-white {
+    background-color: #000 !important;
+    border: 3px solid yellow !important;
+    box-shadow: none !important;
+}
+
+.high-contrast .menu,
+.high-contrast #submit-button,
+.high-contrast #save-settings-button,
+.high-contrast #return-to-modules-button {
+    background-color: #00008b !important;
+    color: yellow !important;
+    border: 2px solid yellow !important;
+}
+
+.high-contrast .alternative-item {
+    background-color: #000 !important;
+    border: 3px solid #fff !important;
+    color: #fff !important;
+}
+
+.high-contrast .alternative-item.correct-answer,
+.high-contrast .alternative-item.correct-answer-feedback {
+    background-color: green !important;
+    border-color: yellow !important;
+    color: #fff !important;
+}
+
+.high-contrast .alternative-item.wrong-answer {
+    background-color: red !important;
+    border-color: yellow !important;
+    color: #fff !important;
+}
+
+.high-contrast input[type="text"],
+.high-contrast select {
+    background-color: #000 !important;
+    border-color: yellow !important;
+    color: yellow !important;
+}
+
+.high-contrast #progress-container {
+    background-color: #000 !important;
+    border: 2px solid yellow !important;
+}
+
+.high-contrast #progress-bar {
+    background: yellow !important;
+}
+
+        /* ========= Botão voltar ========= */
+        .voltar-btn {
+            background-color: #50c8c6; color: white; padding: .5rem 1rem; border-radius: .5rem;
+            font-weight: bold; margin-bottom: 1rem; transition: all .2s;
+        }
+        .voltar-btn:hover { background-color: #3aa6a4; cursor: pointer; }
+
+        /* ========= Modal de Configurações ========= */
+        #modal-configuracoes {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+            z-index: 9999; justify-content: center; align-items: center;
+        }
+        #modal-configuracoes .modal-content {
+            background: #fff; padding: 1.25rem; border-radius: 1rem; max-width: 520px; width: 92%;
+            color: #0093e9; transition: background .25s ease, color .25s ease;
+            z-index: 10000; /* garante que o conteúdo fique acima da overlay */
+        }
+
+        /* ========= Itens das alternativas (fallback visual local) ========= */
+        .alternative-item {
+            display: flex; align-items: center; gap: .75rem;
+            border: 2px solid #e5e7eb; border-radius: .75rem; padding: .75rem 1rem; cursor: pointer;
+            background: #fff; transition: transform .05s ease, border-color .25s ease, background .25s ease, color .25s ease;
+        }
+        .alternative-item:hover { transform: translateY(-1px); border-color: #50c8c6; }
+        .alternative-item input { accent-color: #066699; }
+        .alternative-item.correct-answer { background: #e8f7e8; border-color: #22c55e; }
+        .alternative-item.correct-answer-feedback { background: #ecfdf5; border-color: #34d399; }
+        .alternative-item.wrong-answer { background: #fee2e2; border-color: #ef4444; }
+
+        /* ========= Acessibilidade: foco visível ========= */
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, label:focus-within {
+            outline: 3px solid #50c8c6; outline-offset: 2px;
+        }
+        .high-contrast button:focus-visible, .high-contrast a:focus-visible,
+        .high-contrast input:focus-visible, .high-contrast select:focus-visible,
+        .high-contrast label:focus-within {
+            outline: 3px solid yellow !important;
+        }
+    </style>
+</head>
+
+<body class="bg-[#f8f8ec] text-[#02416d]">
+    <!-- NAV -->
+    <nav class="menu">
+        <div class="logo">🍬 Melli Hero</div>
+        <ul class="menu-desktop menu-links">
+            <li><button id="btn-perfil" class="menu-btn">👤 Perfil</button></li>
+            <li><a href="/html/home.html" class="ativo">🎓 Aprender</a></li>
+            <li><a href="#" class="hover:text-[#aedd2b]">⚡ Prática</a></li>
+            <li><a href="#" class="hover:text-[#aedd2b]">🏆 Conquistas</a></li>
+            <li><button id="btn-configuracoes" class="menu-btn">⚙️ Configurações</button></li>
+            <li><button id="btn-logout" class="ml-4 px-3 py-1 bg-red-500 rounded hover:bg-red-600 text-white">Sair</button></li>
+        </ul>
+        <button id="menu-toggle" class="mobile-toggle-btn text-white" aria-label="Abrir menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <ul id="mobile-menu" class="mobile-menu-items">
+        <li><button id="btn-perfil-mobile" class="block w-full text-left hover:text-[#aedd2b]">👤 Perfil</button></li>
+        <li><a href="/html/home.html" class="block hover:text-[#aedd2b]">🎓 Aprender</a></li>
+        <li><a href="#" class="block hover:text-[#aedd2b]">⚡ Prática</a></li>
+        <li><a href="#" class="block hover:text-[#aedd2b]">🏆 Conquistas</a></li>
+        <li><button id="btn-config-mobile" class="block hover:text-[#aedd2b]">⚙️ Configurações</button></li>
+        <li><button id="btn-logout-mobile" class="mt-2 block w-full text-left px-3 py-1 bg-red-500 rounded hover:bg-red-600">Sair</button></li>
+    </ul>
+
+    <!-- Layout -->
+    <div class="conteudo">
+        <aside class="coluna-esquerda" id="coluna-esquerda">
+            <div class="avatar">
+                <img src="/img/avatar-default.png" alt="Avatar do usuário"/>
+            </div>
+            <div class="info">
+                <p>Nome: <strong id="user-name">Carregando...</strong></p>
+                <p>🔥 Sequência: <strong id="user-assiduidade">0 dias</strong></p>
+                <p>⭐ XP: <strong id="user-pontos">0</strong></p>
+            </div>
+        </aside>
+
+        <main class="coluna-centro">
+            <button id="btn-voltar-modulo" class="voltar-btn" aria-label="Voltar para a intro">&larr; Voltar para a intro</button>
+
+            <div class="quiz-container">
+                <h1 id="unit-title" class="text-3xl font-bold mb-4">Carregando Quiz...</h1>
+
+                <div id="quiz-content">
+                    <div id="question-area" class="bg-white p-6 rounded-lg shadow-md mb-6">
+                        <!-- Progress -->
+                        <div id="progress-container" class="w-full bg-gray-200 rounded-full h-4 mb-4 overflow-hidden">
+                            <div id="progress-bar" class="h-4 bg-gradient-to-r from-[#50c8c6] to-[#3aa6a4] w-0 transition-all duration-300"></div>
+                        </div>
+
+                        <p id="question-counter" class="text-sm text-gray-500 mb-2">Questão 1 de X</p>
+                        <img id="question-image" class="w-full h-48 object-contain mb-4 hidden" alt="Imagem da Questão"/>
+                        <p id="question-text" class="text-xl font-semibold mb-4"></p>
+                        <p id="explanation-text" class="text-md text-gray-700 italic mt-4 mb-4 hidden"></p>
+                        <div id="alternatives-container" class="grid grid-cols-1 gap-3"></div>
+                        <button id="submit-button" class="mt-6 w-full py-3 bg-[#066699] text-white rounded-lg font-bold hover:bg-[#044b73] transition-colors">
+                            Confirmar Resposta
+                        </button>
+                    </div>
+
+                    <div id="results-area" class="hidden bg-white p-8 rounded-lg shadow-md text-center">
+                        <h2 class="text-3xl font-bold text-[#02416d] mb-4">Quiz Concluído!</h2>
+                        <p class="text-xl mb-2">Sua pontuação: <span id="final-score" class="font-bold text-[#aedd2b]"></span></p>
+                        <p class="text-md text-gray-700 mb-6">Parabéns por completar a unidade!</p>
+                        <button id="return-to-modules-button" class="py-3 px-6 bg-[#50c8c6] text-white rounded-lg font-bold hover:bg-[#3aa6a4] transition-colors">
+                            Voltar para Módulos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    
+
+<!-- ========= Modal de Configurações ========= -->
+<div id="modal-configuracoes" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="titulo-config">
+    <div class="modal-content bg-white rounded-lg p-6 w-80">
+        <div class="flex items-center justify-between mb-4">
+            <h3 id="titulo-config" class="text-xl font-bold">Configurações</h3>
+            <button id="close-settings-modal" class="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300" aria-label="Fechar configurações">✖</button>
+        </div>
+
+            <div class="space-y-4">
+               <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-2">
+                        <input id="modo-noturno-toggle" type="checkbox"/>
+                        <span>Modo noturno</span>
+                    </label>
+
+                    <label class="flex items-center gap-2">
+                        <input id="contraste-toggle" type="checkbox"/>
+                        <span>Alto contraste</span>
+                    </label>
+
+                    <label class="flex items-center gap-2">
+                        <input id="sons-toggle" type="checkbox"/>
+                        <span>Ativar sons</span>
+                    </label>
+
+                    <div>
+                        <label class="block font-semibold mb-1" for="fonte-select">Tamanho da fonte</label>
+                        <select id="fonte-select" class="w-full border rounded px-3 py-2">
+                            <option value="padrao">Padrão</option>
+                            <option value="grande">Grande</option>
+                            <option value="muito-grande">Muito grande</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-end gap-2">
+                <button id="save-settings-button" class="px-4 py-2 rounded bg-[#50c8c6] text-white hover:bg-[#3aa6a4]">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay noturno -->
+    <div id="night-overlay"></div>
+
+    <script>
+        
+        /* ========= Botão voltar ========= */
+        const btnVoltarModulo = document.getElementById('btn-voltar-modulo');
+        btnVoltarModulo.addEventListener('click', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const moduleId = urlParams.get('unitId');
+            if (moduleId) window.location.href = `/html/modulo.html?id=${moduleId}`;
+            else window.location.href = '/html/home.html';
+        });
+
+        /* ========= Variáveis globais ========= */
+        const btnPerfil = document.getElementById("btn-perfil");
+        const btnPerfilMobile = document.getElementById("btn-perfil-mobile");
+        const colunaEsquerda = document.getElementById("coluna-esquerda");
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const userNameSpan = document.getElementById("user-name");
+        const userAssiduidadeSpan = document.getElementById("user-assiduidade");
+        const userPontosSpan = document.getElementById("user-pontos");
+        const btnLogout = document.getElementById('btn-logout');
+        const btnLogoutMobile = document.getElementById('btn-logout-mobile');
+        const explanationTextElement = document.getElementById('explanation-text');
+
+        /* === Configurações: elementos === */
+        const btnConfiguracoes = document.getElementById('btn-configuracoes');
+        const modalConfiguracoes = document.getElementById('modal-configuracoes');
+        const closeModalBtn = document.getElementById('close-settings-modal');
+        const btnConfigMobile = document.getElementById('btn-config-mobile');
+        const settingsModal = document.getElementById('modal-configuracoes');
+        const saveSettingsButton = document.getElementById('save-settings-button');
+        const closeSettingsButton = document.getElementById('close-settings-modal');
+        const toggleNoturno = document.getElementById('modo-noturno-toggle');
+        const toggleContraste = document.getElementById('contraste-toggle');
+        const toggleSons = document.getElementById('sons-toggle');
+        const selectFonte = document.getElementById('fonte-select');
+        
+        /* ========= Mensagens simples ========= */
+        function displayMessage(title, message, isError = false) {
+            alert(`${title}\n${message}`);
+        }
+
+        /* ========= Acessibilidade / Configurações ========= */
+        function abrirConfiguracoes() {
+            carregarConfiguracoes();
+            settingsModal.style.display = 'flex';
+            settingsModal.setAttribute('aria-hidden', 'false');
+        }
+        function fecharConfiguracoes() {
+            settingsModal.style.display = 'none';
+            settingsModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function salvarConfiguracoes() {
+            const modoNoturno = toggleNoturno.checked;
+            const fonteTamanho = selectFonte.value;
+            const altoContraste = toggleContraste.checked;
+            const sonsAtivos = toggleSons.checked;
+
+            localStorage.setItem('modoNoturno', modoNoturno);
+            localStorage.setItem('tamanhoFonte', fonteTamanho);
+            localStorage.setItem('altoContraste', altoContraste);
+            localStorage.setItem('sonsAtivos', sonsAtivos);
+
+         
+
+            aplicarConfiguracoes(); // aplica no site inteiro
+            fecharConfiguracoes();
+        }
+
+        function aplicarConfiguracoes() {
+            const body = document.body;
+            const root = document.documentElement;
+
+            const modoNoturno = (localStorage.getItem('modoNoturno') === 'true');
+            const altoContraste = (localStorage.getItem('altoContraste') === 'true');
+            const fonteTamanho = localStorage.getItem('tamanhoFonte') || 'padrao';
+            const sonsAtivos = (localStorage.getItem('sonsAtivos') === 'true');
+
+            // Tema
+            document.documentElement.classList.toggle('modo-noturno', modoNoturno);
+            document.documentElement.classList.toggle('high-contrast', altoContraste);
+            body.classList.toggle('modo-noturno', modoNoturno);
+            body.classList.toggle('high-contrast', altoContraste);
+
+            // Tamanho de fonte global (altera rem do Tailwind)
+            root.classList.remove('font-scale-110', 'font-scale-130');
+            if (fonteTamanho === 'grande') root.classList.add('font-scale-110');
+            if (fonteTamanho === 'muito-grande') root.classList.add('font-scale-130');
+
+            // Sons
+            window.sonsAtivos = sonsAtivos;
+
+            // Nome
+            const user = JSON.parse(localStorage.getItem('melliHeroUser'));
+            if (user && user.nome) document.getElementById('user-name').textContent = user.nome;
+        }
+
+        function carregarConfiguracoes() {
+            const modoNoturnoSalvo = localStorage.getItem('modoNoturno') === 'true';
+            const fonteTamanhoSalvo = localStorage.getItem('tamanhoFonte') || 'padrao';
+            const altoContrasteSalvo = localStorage.getItem('altoContraste') === 'true';
+            const sonsAtivosSalvo = localStorage.getItem('sonsAtivos') === 'true';
+
+            toggleNoturno.checked = modoNoturnoSalvo;
+            toggleContraste.checked = altoContrasteSalvo;
+            toggleSons.checked = sonsAtivosSalvo;
+            selectFonte.value = fonteTamanhoSalvo;
+
+           
+        }
+
+        /* ========= Auth / Perfil ========= */
+        async function fetchAuthenticatedData(url, options = {}) {
+            const token = localStorage.getItem('melliHeroToken');
+            if (!token) {
+                alert('Sessão expirada ou não autorizado. Faça login novamente.');
+                localStorage.removeItem('melliHeroToken');
+                localStorage.removeItem('melliHeroUser');
+                window.location.href = '/html/login.html';
+                return null;
+            }
+            const headers = { ...options.headers, 'Authorization': `Bearer ${token}` };
+            const response = await fetch(url, { ...options, headers });
+
+            if (response.status === 401 || response.status === 403) {
+                alert('Sessão expirada ou não autorizada. Faça login novamente.');
+                localStorage.removeItem('melliHeroToken');
+                localStorage.removeItem('melliHeroUser');
+                window.location.href = '/html/login.html';
+                return null;
+            }
+
+            if (!response.ok) {
+                let errorBody = await response.text();
+                let errorData = {};
+                try { errorData = JSON.parse(errorBody); } catch (e) {}
+                const errorMessage = errorData.message || `Erro na requisição: ${response.status} ${response.statusText}. Detalhes: ${errorBody.substring(0, 200)}...`;
+                throw new Error(errorMessage);
+            }
+            return response.json();
+        }
+
+        async function loadUserProfile() {
+            try {
+                const user = await fetchAuthenticatedData('/api/users/profile');
+                if (user) {
+                    userNameSpan.textContent = user.nome;
+                    userAssiduidadeSpan.textContent = `${user.assiduidade_dias} dias`;
+                    userPontosSpan.textContent = user.pontos;
+                    localStorage.setItem('melliHeroUser', JSON.stringify(user));
+                }
+            } catch (error) {
+                console.error('Erro ao carregar perfil do usuário:', error);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('melliHeroToken');
+            localStorage.removeItem('melliHeroUser');
+            alert('Você foi desconectado.');
+            window.location.href = '/html/login.html';
+        }
+
+        /* ========= Quiz (mock e estrutura) ========= */
+        let questions = [];
+        questions.push({
+            enunciado_pergunta: "O que é diabetes tipo 1?",
+            img_url_pergunta: "/img/explicacao1.png",
+            explicacao_pergunta: "A diabetes tipo 1 é uma doença autoimune em que o pâncreas deixa de produzir insulina.",
+            respostas: [
+                { id_alternativa: 1, texto_resposta: "Doença causada pelo excesso de açúcar na dieta", eh_correto: false },
+                { id_alternativa: 2, texto_resposta: "Doença autoimune em que o corpo não produz insulina", eh_correto: true },
+                { id_alternativa: 3, texto_resposta: "Forma de diabetes que surge apenas em adultos", eh_correto: false },
+                { id_alternativa: 4, texto_resposta: "Problema temporário que desaparece sozinho", eh_correto: false }
+            ]
+        });
+        questions.push({
+            enunciado_pergunta: "Qual é o principal tratamento para diabetes tipo 1?",
+            img_url_pergunta: "/img/explicacao2.png",
+            explicacao_pergunta: "O tratamento principal da diabetes tipo 1 envolve o uso diário de insulina para controlar a glicemia.",
+            respostas: [
+                { id_alternativa: 1, texto_resposta: "Uso diário de insulina", eh_correto: true },
+                { id_alternativa: 2, texto_resposta: "Somente dieta saudável", eh_correto: false },
+                { id_alternativa: 3, texto_resposta: "Exercícios físicos sem insulina", eh_correto: false },
+                { id_alternativa: 4, texto_resposta: "Antibióticos", eh_correto: false }
+            ]
+        });
+        questions.push({
+            enunciado_pergunta: "Quais sintomas podem indicar diabetes tipo 1?",
+            img_url_pergunta: "/img/explicacao3.png",
+            explicacao_pergunta: "Os sintomas comuns da diabetes tipo 1 incluem sede excessiva, aumento da frequência urinária e perda de peso inexplicável.",
+            respostas: [
+                { id_alternativa: 1, texto_resposta: "Sede excessiva, urinar muito, perda de peso", eh_correto: true },
+                { id_alternativa: 2, texto_resposta: "Tosse e dor de garganta", eh_correto: false },
+                { id_alternativa: 3, texto_resposta: "Dores musculares apenas", eh_correto: false },
+                { id_alternativa: 4, texto_resposta: "Coceira na pele", eh_correto: false }
+            ]
+        });
+        questions.push({
+            enunciado_pergunta: "Quem pode desenvolver diabetes tipo 1?",
+            img_url_pergunta: "/img/explicacao4.png",
+            explicacao_pergunta: "A diabetes tipo 1 pode afetar qualquer pessoa, mas geralmente é diagnosticada em crianças e jovens.",
+            respostas: [
+                { id_alternativa: 1, texto_resposta: "Apenas crianças", eh_correto: false },
+                { id_alternativa: 2, texto_resposta: "Qualquer pessoa, geralmente jovens", eh_correto: true },
+                { id_alternativa: 3, texto_resposta: "Apenas adultos acima de 40 anos", eh_correto: false },
+                { id_alternativa: 4, texto_resposta: "Somente pessoas obesas", eh_correto: false }
+            ]
+        });
+        questions.push({
+            enunciado_pergunta: "O que é importante monitorar diariamente em pessoas com diabetes tipo 1?",
+            img_url_pergunta: "/img/explicacao5.png",
+            explicacao_pergunta: "É essencial monitorar diariamente os níveis de glicose no sangue para ajustar doses de insulina e prevenir complicações.",
+            respostas: [
+                { id_alternativa: 1, texto_resposta: "A pressão arterial", eh_correto: false },
+                { id_alternativa: 2, texto_resposta: "Os níveis de glicose no sangue", eh_correto: true },
+                { id_alternativa: 3, texto_resposta: "A frequência respiratória", eh_correto: false },
+                { id_alternativa: 4, texto_resposta: "O nível de colesterol apenas", eh_correto: false }
+            ]
+        });
+
+        let currentQuestionIndex = 0;
+        let userScore = 0;
+        let unitId = null;
+
+        const unitTitleElement = document.getElementById('unit-title');
+        const questionCounterElement = document.getElementById('question-counter');
+        const questionImageElement = document.getElementById('question-image');
+        const questionTextElement = document.getElementById('question-text');
+        const alternativesContainer = document.getElementById('alternatives-container');
+        const submitButton = document.getElementById('submit-button');
+        const quizContent = document.getElementById('quiz-content');
+        const resultsArea = document.getElementById('results-area');
+        const finalScoreElement = document.getElementById('final-score');
+        const returnToModulesButton = document.getElementById('return-to-modules-button');
+
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progress-bar');
+            const totalQuestions = questions.length;
+            const progressPercent = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+        }
+
+        function displayQuestion(index) {
+            const question = questions[index];
+            if (!question) { showResults(); return; }
+
+            updateProgressBar();
+            questionCounterElement.textContent = `Questão ${index + 1} de ${questions.length}`;
+            questionTextElement.textContent = question.enunciado_pergunta;
+
+            if (question.img_url_pergunta) {
+                questionImageElement.src = question.img_url_pergunta;
+                questionImageElement.classList.remove('hidden');
+            } else {
+                questionImageElement.classList.add('hidden');
+                questionImageElement.src = '';
+            }
+
+            explanationTextElement.classList.add('hidden');
+            explanationTextElement.textContent = '';
+
+            alternativesContainer.innerHTML = '';
+            question.respostas.forEach(alternative => {
+                const label = document.createElement('label');
+                label.className = 'alternative-item';
+                label.innerHTML = `
+                    <input type="radio" name="alternative" value="${alternative.id_alternativa}" class="hidden" data-correct="${alternative.eh_correto ? '1' : '0'}">
+                    <span>${alternative.texto_resposta}</span>
+                `;
+                alternativesContainer.appendChild(label);
+            });
+
+            submitButton.disabled = false;
+            submitButton.textContent = 'Confirmar Resposta';
+        }
+
+        function handleSubmitOrNextQuestion() {
+            if (submitButton.textContent === 'Confirmar Resposta') {
+                const selectedAlternative = alternativesContainer.querySelector('input[name="alternative"]:checked');
+                const currentQuestion = questions[currentQuestionIndex];
+
+                if (!selectedAlternative) { alert('Por favor, selecione uma alternativa!'); return; }
+
+                const isCorrect = selectedAlternative.dataset.correct === '1';
+                const labelSelected = selectedAlternative.closest('label');
+
+                if (isCorrect) {
+                    labelSelected.classList.add('correct-answer');
+                    userScore++;
+                } else {
+                    labelSelected.classList.add('wrong-answer');
+                    const correctAnswerLabel = alternativesContainer.querySelector('input[data-correct="1"]').closest('label');
+                    correctAnswerLabel.classList.add('correct-answer-feedback');
+
+                    if (currentQuestion.explicacao_pergunta) {
+                        explanationTextElement.textContent = `Explicação: ${currentQuestion.explicacao_pergunta}`;
+                        explanationTextElement.classList.remove('hidden');
+                    }
+                }
+
+                alternativesContainer.querySelectorAll('input').forEach(input => input.disabled = true);
+                submitButton.textContent = 'Próxima Questão';
+            } else {
+                handleNextQuestion();
+            }
+        }
+
+        function handleNextQuestion() {
+            currentQuestionIndex++;
+            resetAlternativeStyles();
+            displayQuestion(currentQuestionIndex);
+            submitButton.textContent = 'Confirmar Resposta';
+            submitButton.disabled = false;
+        }
+
+        function resetAlternativeStyles() {
+            alternativesContainer.querySelectorAll('.alternative-item').forEach(label => {
+                label.classList.remove('correct-answer', 'wrong-answer', 'correct-answer-feedback');
+                const input = label.querySelector('input');
+                input.disabled = false;
+                input.checked = false;
+            });
+            explanationTextElement.classList.add('hidden');
+            explanationTextElement.textContent = '';
+        }
+
+        async function showResults() {
+            quizContent.classList.add('hidden');
+            resultsArea.classList.remove('hidden');
+
+            const totalQuestions = questions.length;
+            const percentage = (userScore / totalQuestions) * 100;
+            finalScoreElement.textContent = `${userScore} de ${totalQuestions} (${percentage.toFixed(0)}%)`;
+
+            try {
+                const response = await fetchAuthenticatedData(`/api/content/units/${unitId}/complete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pontuacao: userScore, concluido: true }),
+                });
+
+                if (response) {
+                    loadUserProfile();
+                    const moduleId = response.id_modulo;
+                    returnToModulesButton.onclick = () => {
+                        if (moduleId) window.location.href = `/html/modulo.html?id=${moduleId}`;
+                        else window.location.href = '/html/home.html';
+                    };
+                }
+            } catch (error) {
+                console.error('Erro ao registrar conclusão da unidade:', error);
+                alert('Não foi possível registrar seu progresso. Tente novamente.');
+            }
+        }
+
+        /* ========= Inicialização ========= */
+        document.addEventListener('DOMContentLoaded', async () => {
+            aplicarConfiguracoes(); // aplica tema/contraste/fonte globais
+            loadUserProfile();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            unitId = urlParams.get('unitId');
+            if (!unitId) {
+                unitTitleElement.textContent = 'Unidade não especificada.';
+                questionTextElement.textContent = 'Retorne à página de módulos para selecionar uma unidade.';
+                submitButton.disabled = true;
+                return;
+            }
+
+            try {
+                const unitInfo = await fetchAuthenticatedData(`/api/content/unidade/${unitId}`);
+                if (unitInfo) unitTitleElement.textContent = `Quiz: ${unitInfo.nome_unidade}`;
+
+                const fetchedQuestions = await fetchAuthenticatedData(`/api/content/unidade/${unitId}/questions`);
+                if (fetchedQuestions && fetchedQuestions.length > 0) {
+                    questions = fetchedQuestions;
+                    displayQuestion(currentQuestionIndex);
+                } else {
+                    unitTitleElement.textContent = `Nenhuma questão encontrada para esta unidade.`;
+                    questionTextElement.textContent = 'Retorne à página de módulos.';
+                    submitButton.disabled = true;
+                }
+            } catch (error) {
+                console.error('Erro ao carregar quiz (info da unidade ou questões):', error);
+                unitTitleElement.textContent = 'Erro ao carregar o quiz.';
+                questionTextElement.textContent = `Tente novamente mais tarde. Detalhes: ${error.message}`;
+                submitButton.disabled = true;
+            }
+        });
+
+        /* ========= Listeners de UI ========= */
+        btnPerfil.addEventListener("click", () => { colunaEsquerda.classList.toggle("visivel"); });
+        if (btnPerfilMobile) {
+            btnPerfilMobile.addEventListener("click", () => {
+                colunaEsquerda.classList.toggle("visivel");
+                mobileMenu.classList.remove("visivel");
+            });
+        }
+        menuToggle.addEventListener("click", () => {
+            mobileMenu.classList.toggle("visivel");
+            colunaEsquerda.classList.remove("visivel");
+        });
+
+        btnLogout.addEventListener('click', logout);
+        if (btnLogoutMobile) btnLogoutMobile.addEventListener('click', logout);
+
+        /* === Botões de Configurações === */
+        btnConfiguracoes.addEventListener('click', () => { 
+            modalConfiguracoes.classList.remove('visivel'); abrirConfiguracoes(); });
+        if (btnConfigMobile) btnConfigMobile.addEventListener('click', () => { mobileMenu.classList.remove('visivel'); abrirConfiguracoes(); });
+   closeModalBtn.addEventListener('click', () => {
+    modalConfiguracoes.classList.add('hidden'); // esconde o modal
+});
+        saveSettingsButton.addEventListener('click', salvarConfiguracoes);
+        closeSettingsButton.addEventListener('click', fecharConfiguracoes);
+
+        // Fecha se clicar fora
+        settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) fecharConfiguracoes(); });
+
+        // Fecha com ESC
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharConfiguracoes(); });
+
+        // Submit/Next do quiz
+        submitButton.addEventListener('click', handleSubmitOrNextQuestion);
+    </script>
+</body>
+</html>

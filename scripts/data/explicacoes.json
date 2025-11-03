@@ -1,0 +1,43 @@
+[
+  {
+    "id_explicacao": 1,
+    "id_questao": 1,
+    "tipo": "pre_questao",
+    "blocos": [
+      {
+        "tipo_media": "texto",
+        "texto": "Olá, Hero! Antes de mergulharmos na capital da França, vamos ver algumas curiosidades. Você sabia que Paris é conhecida como a 'Cidade Luz'?"
+      },
+      {
+        "tipo_media": "imagem",
+        "url_media": "/img/torre_eiffel.jpg"
+      },
+      {
+        "tipo_media": "texto",
+        "texto": "É um dos destinos turísticos mais populares do mundo. Agora sim, pronto para a pergunta!"
+      }
+    ]
+  },
+  {
+    "id_explicacao": 2,
+    "id_questao": 2,
+    "tipo": "pre_questao",
+    "blocos": [
+      {
+        "tipo_media": "texto",
+        "texto": "O ar que respiramos é uma mistura de vários gases. Qual deles é o mais abundante?"
+      }
+    ]
+  },
+  {
+    "id_explicacao": 3,
+    "id_questao": 1,
+    "tipo": "pos_resposta_correta",
+    "blocos": [
+      {
+        "tipo_media": "texto",
+        "texto": "Parabéns! Paris é realmente a capital da França. C'est magnifique!"
+      }
+    ]
+  }
+]

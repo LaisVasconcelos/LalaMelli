@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo - Melli Hero</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/home.css" />
+    <link rel="stylesheet" href="/styles/modulo.css" /> 
+
+    <style>
+        
+:root { --fonte-base: 16px; }
+
+body {
+  font-size: var(--fonte-base);
+  transition: all 0.3s ease;
+  background-color: #f8f8ec;
+  color: #02416d;
+}
+/* 🌙 MODO NOTURNO */
+.dark {
+  --bg-color: #0d1117;
+  --text-color: #e6edf3;
+  --card-bg: #1b222b;
+  --nav-bg: rgba(31, 41, 55, 0.9);
+  --border-color: #30363d;
+  --link-color: #93c5fd;
+  --hover-color: #60a5fa;
+}
+
+/* ⚡ ALTO CONTRASTE */
+.contrast {
+  --bg-color: #000000;
+  --text-color: #ffff00;
+  --card-bg: #000000;
+  --nav-bg: #000000;
+  --border-color: #ffff00;
+  --link-color: #ffff00;
+  --hover-color: #ffff00;
+}
+
+/* Tipografia */
+h1 { font-size: calc(var(--fonte-base) * 2.5); }
+h2 { font-size: calc(var(--fonte-base) * 2); }
+h3 { font-size: calc(var(--fonte-base) * 1.5); }
+p, a, button, li, label { font-size: var(--fonte-base); }
+.unidade-card { font-size: var(--fonte-base); }
+
+
+/* Cards de unidades */
+        .unidade-card h3,
+        .unidade-card p {
+            color: #02416d; /* padrão */
+        }
+
+        body.dark .unidade-card h3,
+        body.dark .unidade-card p {
+            color: #e6edf3 !important;
+        }
+
+        body.contrast .unidade-card h3,
+        body.contrast .unidade-card p {
+            color: yellow !important;
+}
+
+/* Modal Configurações */
+#modal-configuracoes {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 50;
+  justify-content: center;
+  align-items: center;
+}
+#modal-configuracoes .modal-content {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  max-width: 400px;
+  width: 90%;
+  color: black;
+  transition: background 0.3s, color 0.3s;
+}
+/* ================================
+           Overlay Global ajustado
+        ================================ */
+        #night-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0; /* Atrás do conteúdo */
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+
+        body.dark #night-overlay {
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        body.contrast #night-overlay {
+            background-color: transparent;
+        }
+
+/* ================================
+   🌙 MODO NOTURNO (com preenchimento total)
+================================ */
+body.dark {
+  background-color: #0d1117 !important;
+  color: #e6edf3 !important;
+}
+
+body.dark nav.menu {
+  background-color: #16202b !important;
+  border-bottom: 4px solid #aedd2b !important;
+  color: #e6edf3 !important;
+}
+
+body.dark .coluna-esquerda {
+  background-color: #1b222b !important;
+  border-right: 1px solid #30363d;
+  color: #e6edf3 !important;
+}
+
+body.dark .coluna-centro {
+  background-color: #0d1117 !important;
+  color: #e6edf3 !important;
+}
+
+body.dark .unidade-card {
+  background-color: #1b222b !important;
+  color: #e6edf3 !important;
+  border: 1px solid #30363d !important;
+}
+
+body.dark .unidade-card h3,
+body.dark .unidade-card p {
+  color: #e6edf3 !important;
+}
+
+body.dark .unidade-card.completed {
+  background-color: #276b70 !important;
+  border: 1px solid #60a5fa !important;
+}
+
+body.dark .voltar-btn {
+  color: #93c5fd !important;
+}
+
+body.dark #modal-configuracoes .modal-content {
+  background-color: #1b222b !important;
+  color: #e6edf3 !important;
+  border: 1px solid #30363d;
+}
+
+
+
+        
+</style>
+</head>
+<body id="app-body" class="bg-[#f8f8ec] text-[#02416d]">
+<div id="night-overlay"></div>
+<nav class="menu">
+  <div class="logo">🍬 MelliHero</div>
+  <ul class="menu-desktop menu-links">
+    <li><button id="btn-perfil" class="menu-btn">👤 Perfil</button></li>
+    <li><a href="/html/home.html" class="menu-btn ativo">🎓 Aprender</a></li>
+    <li><a href="#" class="menu-btn">⚡ Prática</a></li>
+    <li><a href="#" class="menu-btn">🏆 Conquistas</a></li>
+    <li><button id="btn-config" class="menu-btn">⚙️ Configurações</button></li>
+    <li><button id="btn-logout" class="menu-btn sair-btn"> Sair</button></li>
+  </ul>
+</nav>
+
+    <button id="menu-toggle" class="mobile-toggle-btn">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+</nav>
+
+<ul id="mobile-menu" class="mobile-menu-items">
+    <li><button id="btn-perfil-mobile" class="block w-full text-left hover:text-[#aedd2b]">👤 Perfil</button></li>
+    <li><a href="/html/home.html" class="block hover:text-[#aedd2b]">🎓 Aprender</a></li>
+    <li><a href="#" class="block hover:text-[#aedd2b]">⚡ Prática</a></li>
+    <li><a href="#" class="block hover:text-[#aedd2b]">🏆 Conquistas</a></li>
+    <li><button id="btn-config-mobile" class="block hover:text-[#aedd2b]">⚙️ Configurações</button></li>
+    <li><button id="btn-logout-mobile" class="mt-2 block w-full text-left px-3 py-1 bg-red-500 rounded hover:bg-red-600">Sair</button></li>
+</ul>
+
+<div class="conteudo">
+    <aside class="coluna-esquerda" id="coluna-esquerda">
+        <div class="avatar">
+            <img src="/img/avatar-default.png" alt="Avatar do usuário" id="user-avatar" />
+        </div>
+        <div class="info">
+            <p>Nome: <strong id="user-name">Carregando...</strong></p>
+            <p>🔥 Sequência: <strong id="user-assiduidade">0 dias</strong></p>
+            <p>⭐ XP: <strong id="user-pontos">0</strong></p>
+        </div>
+    </aside>
+
+    <main class="coluna-centro">
+        <a href="/html/home.html" class="voltar-btn">&larr; Voltar para os Módulos</a>
+        <h1 id="module-title" class="text-4xl font-bold mb-4">Carregando Módulo...</h1>
+        <p id="module-description" class="text-lg text-gray-700 mb-6"></p>
+        <div id="units-container" class="unidades">
+            <p class="text-gray-700">Carregando unidades...</p>
+        </div>
+    </main>
+</div>
+
+<!-- Modal Configurações -->
+<div id="modal-configuracoes">
+    <div class="modal-content">
+        <h2 class="text-xl font-bold mb-4">⚙️ Configurações</h2>
+        <div class="mb-4">
+            <label class="flex items-center">
+                <input type="checkbox" id="toggle-som" class="mr-2"> Som Ativado
+            </label>
+        </div>
+        <div class="mb-4">
+            <label class="flex items-center">
+                <input type="checkbox" id="toggle-contraste" class="mr-2"> Alto Contraste
+            </label>
+        </div>
+        <div class="mb-4">
+            <label for="seletor-fonte">Tamanho da Fonte:</label>
+            <select id="seletor-fonte" class="ml-2 p-1 border rounded">
+                <option value="16">Padrão</option>
+                <option value="18">Médio</option>
+                <option value="20">Grande</option>
+                <option value="22">Extra Grande</option>
+            </select>
+        </div>
+        <div class="mb-4">
+            <label class="flex items-center">
+                <input type="checkbox" id="toggle-noturno" class="mr-2"> Modo Noturno
+            </label>
+        </div>
+        <div class="text-right">
+            <button class="close-btn bg-red-500 text-white px-4 py-2 rounded">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ------------------------------------------
+// Funções de Perfil e Autenticação
+// ------------------------------------------
+async function fetchAuthenticatedData(url, options = {}) {
+    const token = localStorage.getItem('melliHeroToken');
+    if (!token) { window.location.href = '/html/login.html'; return null; }
+    const headers = { ...options.headers, 'Authorization': `Bearer ${token}` };
+    const response = await fetch(url, { ...options, headers });
+    if (response.status === 401 || response.status === 403) { localStorage.removeItem('melliHeroToken'); localStorage.removeItem('melliHeroUser'); window.location.href='/html/login.html'; return null; }
+    if (!response.ok) throw new Error(await response.text());
+    return response.json();
+}
+
+async function loadUserProfile() {
+    try {
+        const user = await fetchAuthenticatedData('/api/users/profile');
+        if(user){
+            document.getElementById('user-name').textContent = user.nome;
+            document.getElementById('user-assiduidade').textContent = `${user.assiduidade_dias} dias`;
+            document.getElementById('user-pontos').textContent = user.pontos;
+            document.getElementById('user-avatar').src = user.avatar || '/img/avatar-default.png';
+            localStorage.setItem('melliHeroUser', JSON.stringify(user));
+        }
+    } catch(e){ console.error(e); }
+}
+
+function logout() {
+    localStorage.removeItem('melliHeroToken'); 
+    localStorage.removeItem('melliHeroUser'); 
+    window.location.href='/html/login.html';
+}
+
+// ------------------------------------------
+// Configurações de Acessibilidade
+// ------------------------------------------
+document.addEventListener('DOMContentLoaded', async () => {
+    const body = document.getElementById('app-body');
+    const colunaEsquerda = document.getElementById('coluna-esquerda');
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    const btnPerfil = document.getElementById('btn-perfil');
+    const btnPerfilMobile = document.getElementById('btn-perfil-mobile');
+    const btnLogout = document.getElementById('btn-logout');
+    const btnLogoutMobile = document.getElementById('btn-logout-mobile');
+
+    const btnConfig = document.getElementById('btn-config');
+    const btnConfigMobile = document.getElementById('btn-config-mobile');
+    const modalConfig = document.getElementById('modal-configuracoes');
+    const closeBtn = modalConfig.querySelector('.close-btn');
+
+    const chkSom = document.getElementById('toggle-som');
+    const chkContraste = document.getElementById('toggle-contraste');
+    const seletorFonte = document.getElementById('seletor-fonte');
+    const chkNoturno = document.getElementById('toggle-noturno');
+
+    function toggleModal(){ modalConfig.style.display = 'flex'; modalConfig.style.justifyContent='center'; modalConfig.style.alignItems='center'; }
+
+    function salvarConfig(){
+        const config = { som: chkSom.checked, contraste: chkContraste.checked, fonte: seletorFonte.value, noturno: chkNoturno.checked };
+        localStorage.setItem('melliHeroConfig', JSON.stringify(config));
+        aplicarConfiguracoes(config);
+    }
+
+    function aplicarConfiguracoes(config) {
+        const body = document.body;
+        const nightOverlay = document.getElementById('night-overlay');
+        body.classList.remove('dark', 'contrast');
+
+  // Prioridade: alto contraste > modo noturno
+        if (config.noturno) body.classList.add('dark');
+        if (config.contraste) body.classList.add('contrast');
+
+  // Ajusta o overlay
+        if (config.contraste) {
+            nightOverlay.style.display = "block";
+            nightOverlay.style.backgroundColor = "rgba(0,0,0,1)";
+        } else if (config.noturno) {
+            nightOverlay.style.display = "block";
+            nightOverlay.style.backgroundColor = "rgba(0,0,0,0.4)";
+        } else {
+            nightOverlay.style.display = "none";
+        }
+
+  // Aplica tamanho da fonte
+  document.documentElement.style.setProperty('--fonte-base', config.fonte + 'px');
+}
+    const savedConfig = JSON.parse(localStorage.getItem('melliHeroConfig'));
+    if(savedConfig){
+        chkSom.checked = savedConfig.som;
+        chkContraste.checked = savedConfig.contraste;
+        seletorFonte.value = savedConfig.fonte;
+        chkNoturno.checked = savedConfig.noturno;
+        aplicarConfiguracoes(savedConfig);
+    }
+
+    btnPerfil.addEventListener('click', () => colunaEsquerda.classList.toggle('visivel'));
+    if(btnPerfilMobile) btnPerfilMobile.addEventListener('click', () => { colunaEsquerda.classList.toggle('visivel'); mobileMenu.classList.remove('visivel'); });
+    menuToggle.addEventListener('click', () => { mobileMenu.classList.toggle('visivel'); colunaEsquerda.classList.remove('visivel'); });
+    btnLogout.addEventListener('click', logout);
+    if(btnLogoutMobile) btnLogoutMobile.addEventListener('click', logout);
+
+    btnConfig.addEventListener('click', toggleModal);
+    if(btnConfigMobile) btnConfigMobile.addEventListener('click', toggleModal);
+    closeBtn.addEventListener('click', () => modalConfig.style.display='none');
+    modalConfig.addEventListener('click', e => { if(e.target===modalConfig) modalConfig.style.display='none'; });
+
+    chkSom.addEventListener('change', salvarConfig);
+    chkContraste.addEventListener('change', salvarConfig);
+    chkNoturno.addEventListener('change', salvarConfig);
+    seletorFonte.addEventListener('change', salvarConfig);
+
+    // ------------------------------------------
+    // Carregar módulo e unidades
+    // ------------------------------------------
+    await loadUserProfile();
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentModuleId = urlParams.get('id');
+
+    if(currentModuleId){
+        try{
+            const moduleData = await fetchAuthenticatedData(`/api/content/modulo/${currentModuleId}`);
+            document.getElementById('module-title').textContent = moduleData.nome_modulo;
+            document.getElementById('module-description').textContent = moduleData.descricao;
+
+            // Carregar progresso
+            let userProgress = {};
+            const progressoResponse = await fetchAuthenticatedData(`/api/content/progress/${currentModuleId}/allunits`);
+            if(progressoResponse && progressoResponse.progresso){
+                userProgress = progressoResponse.progresso.reduce((acc,item)=>{ acc[item.id_unidade]=item; return acc; }, {});
+            }
+
+            // Render unidades
+            const unitsContainer = document.getElementById('units-container');
+            unitsContainer.innerHTML = '';
+            moduleData.unidades.forEach(unit=>{
+                const unitCard = document.createElement('a');
+                unitCard.href = `/html/quiz.html?unitId=${unit.id_unidade}`;
+                unitCard.className = 'unidade-card flex flex-col p-4 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow cursor-pointer relative';
+                //marcar como completado se houver progresso
+
+                if(userProgress[unit.id_unidade] && userProgress[unit.id_unidade].completo) unitCard.classList.add('completed');
+                unitCard.innerHTML = `<h3 class="text-xl font-semibold text-[#02416d]">${unit.nome_unidade}</h3><p class="text-gray-600">${unit.descricao}</p>`;
+                unitsContainer.appendChild(unitCard);
+            });
+        }catch(e){
+            console.error('Erro ao carregar módulo:', e);
+            document.getElementById('module-title').textContent = 'Erro ao carregar módulo';
+        }
+    } else {
+        document.getElementById('module-title').textContent = 'Módulo não especificado';
+    }
+    // Conteúdo sem cores inline
+    unitCard.innerHTML = `
+        <h3 class="text-xl font-semibold">${unit.nome_unidade}</h3>
+    <p>${unit.descricao}</p>
+    `;
+    unitsContainer.appendChild(unitCard);
+});
+</script>
+</body>
+</html>

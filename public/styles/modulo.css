@@ -1,0 +1,110 @@
+/* melli/public/styles/modulo.css */
+
+/* Estilo para o botão de voltar */
+.voltar-btn {
+    display: inline-block;
+    margin-bottom: 2rem;
+    padding: 0.5rem 1rem;
+    background-color: #066699;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.voltar-btn:hover {
+    background-color: #044b73;
+}
+
+/* Estilo para a lista de unidades */
+.unidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Estilo para o cartão de cada unidade */
+.unidade-card {
+    display: block;
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    text-decoration: none;
+    color: inherit;
+}
+
+.unidade-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.unidade-card h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #02416d;
+    margin-bottom: 0.5rem;
+}
+
+.unidade-card p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.unidade-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #888;
+    border-top: 1px solid #eee;
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+/* Estilos para a coluna central do conteúdo */
+.coluna-centro {
+    flex: 1;
+    padding: 2rem;
+}
+
+/* =========================================================
+   Estilos para unidades concluídas (do seu <style> anterior)
+   ========================================================= */
+.unit-card.completed {
+    background-color: #d1f7d1; /* Um verde claro ou a cor que você preferir */
+    border: 2px solid #50c8c6; /* Borda da cor do seu tema */
+    color: #02416d; /* Cor do texto principal */
+}
+.unit-card.completed .unit-icon {
+    filter: grayscale(0%); /* Se o ícone for cinza para não concluído, desfaz o cinza */
+}
+.unit-card.completed::after {
+    content: '✓'; /* Um checkmark simples */
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    color: #28a745; /* Verde para o checkmark */
+    font-weight: bold;
+}
+
+/* Ajustando/Garantindo estilos para os cards das unidades, se necessário */
+.unit-card { /* Usando 'unit-card' como sua classe JS, alinhando com 'unidade-card' */
+    position: relative; /* Necessário para o posicionamento do checkmark */
+}
+.unit-icon {
+    display: none; /* Esconde a imagem/ícone da unidade, já que não queremos imagens */
+}
+/* Ajustes para modo escuro */
+body.dark .unidade-card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+body.dark .unidade-card h3 {
+  color: var(--hover-color);
+}
